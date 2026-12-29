@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Studio Kenangan</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Work+Sans:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- ===== Navigasi ===== -->
+      <nav>
+        <b>Studio Kenangan</b>
+        <div><a href="#galeri">Galeri</a><a href="#booking">Booking</a></div>
+      </nav>
+
+      <!-- ===== Bagian utama ===== -->
+      <header class="hero">
+        <div class="reveal">
+          <h1>Momen yang ingin kamu <em>ingat lama.</em></h1>
+          <p>Foto keluarga, pernikahan, dan wisuda dengan cahaya alami dan suasana apa adanya.</p>
+          <a class="btn" href="#booking">Pesan jadwal foto</a>
+        </div>
+        <div class="print reveal">
+          <div>
+            <img
+              src="img/hero.jpg"
+              width="400"
+              height="500"
+              alt="Keluarga berjalan bersama saat sore"
+            />
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Galeri ===== -->
+      <section id="galeri">
+        <h2 class="reveal">Galeri</h2>
+        <div class="filters reveal">
+          <button type="button" aria-pressed="true" data-f="semua">Semua</button>
+          <button type="button" aria-pressed="false" data-f="keluarga">Keluarga</button>
+          <button type="button" aria-pressed="false" data-f="pernikahan">Pernikahan</button>
+          <button type="button" aria-pressed="false" data-f="wisuda">Wisuda</button>
+        </div>
+        <div class="grid">
+          <figure class="shot reveal" data-cat="keluarga">
+            <button type="button" aria-label="Perbesar foto Sore di pantai">
+              <img src="img/foto-1.jpg" width="400" height="500" alt="Sore di pantai" />
+            </button>
+            <figcaption><span>Sore di pantai</span><small>keluarga · contoh</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="pernikahan">
+            <button type="button" aria-label="Perbesar foto Janji pagi">
+              <img src="img/foto-2.jpg" width="400" height="300" alt="Janji pagi" />
+            </button>
+            <figcaption><span>Janji pagi</span><small>pernikahan · contoh</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="wisuda">
+            <button type="button" aria-label="Perbesar foto Toga pertama">
+              <img src="img/foto-3.jpg" width="400" height="400" alt="Toga pertama" />
+            </button>
+            <figcaption><span>Toga pertama</span><small>wisuda · contoh</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="keluarga">
+            <button type="button" aria-label="Perbesar foto Halaman rumah">
+              <img src="img/foto-4.jpg" width="400" height="300" alt="Halaman rumah" />
+            </button>
+            <figcaption><span>Halaman rumah</span><small>keluarga · contoh</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="pernikahan">
+            <button type="button" aria-label="Perbesar foto Menjelang akad">
+              <img src="img/foto-5.jpg" width="400" height="500" alt="Menjelang akad" />
+            </button>
+            <figcaption><span>Menjelang akad</span><small>pernikahan · contoh</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="wisuda">
+            <button type="button" aria-label="Perbesar foto Lempar toga">
+              <img src="img/foto-6.jpg" width="400" height="500" alt="Lempar toga" />
+            </button>
+            <figcaption><span>Lempar toga</span><small>wisuda · contoh</small></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== Formulir booking ===== -->
+      <section id="booking" class="book">
+        <div class="reveal">
+          <h2>Booking sesi</h2>
+          <p>
+            Isi formulir, lalu kirim ringkasannya lewat WhatsApp. Jadwal baru pasti setelah studio
+            mengonfirmasi.
+          </p>
+        </div>
+        <div class="reveal">
+          <form id="f">
+            <label>
+              Nama
+              <input id="nama" required autocomplete="name" />
+            </label>
+            <label>
+              Nomor WhatsApp
+              <input id="hp" type="tel" required autocomplete="tel" />
+            </label>
+            <label>
+              Jenis sesi
+              <select id="jenis">
+                <option>Keluarga</option>
+                <option>Pernikahan</option>
+                <option>Wisuda</option>
+              </select>
+            </label>
+            <label>
+              Tanggal
+              <input id="tgl" type="date" required />
+            </label>
+            <label class="full">
+              Lokasi dan catatan
+              <textarea id="cat" rows="3"></textarea>
+            </label>
+            <div class="full"><button class="btn">Buat pesan booking</button></div>
+          </form>
+          <div id="out" hidden>
+            <pre id="hasil"></pre>
+            <div class="aksi">
+              <button type="button" class="btn" id="salin">Salin pesan</button>
+              <a id="wa" target="_blank" rel="noopener" hidden>Buka WhatsApp</a>
+              <span id="st" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Footer ===== -->
+      <footer>
+        Studio Kenangan adalah nama contoh. Gambar di halaman ini ilustrasi pengganti foto.
+      </footer>
+    </div>
+
+    <!-- ===== Jendela perbesar foto ===== -->
+    <dialog id="d">
+      <div id="isi"></div>
+      <form method="dialog"><button class="btn">Tutup</button></form>
+    </dialog>
+    <script src="js/script.js"></script>
+  </body>
+</html>
